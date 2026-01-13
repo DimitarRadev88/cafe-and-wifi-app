@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include "head.html" %}
+<body class="d-flex flex-column h-100">
+{% include "header.html" %}
+<main>
+    <div class="container marketing vh-100">
+        <div class="row featurette">
+            <div class="col-md-7">
+                <h2 class="featurette-heading fw-normal lh-1">
+                    {{ cafe.name }} in <a href="{{ cafe.map_url }}"><b>{{ cafe.location }}</b></a>
+                </h2>
+                <p class="lead">
+                    Enjoy quality coffee in priced at <b>{{ cafe.coffee_price }}</b>.
+                </p>
+            </div>
+            <div class="col-md-5">
+                <img src="{{ cafe.img_url }}" width="100%" alt="">
+            </div>
+        </div>
+    </div>
+</main>
+{% include "footer.html" %}
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+{% from 'bootstrap5/form.html' import render_form %}
+<html lang="en">
+{% include "head.html" %}
+<body class="d-flex flex-column h-100">
+{% include "header.html" %}
+<main class=>
+    <div class="container vh-100">
+        <div class="container align-items-center">
+            <div class="row justify-content-center align-items-center">
+                <div class="card text-black bg-light mb-3" style="width: 50%;">
+                    <div class="card-header">Search For a Cafe</div>
+                    <div class="card-body">
+                        {{ render_form(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% if cafes %}
+        <h5 class="fw-bold">List of All Cafes</h5>
+        <table class="table table-light table-hover">
+            <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Location</th>
+                <th scope="col">Toilet</th>
+                <th scope="col">Sockets</th>
+                <th scope="col">Can Take Calls</th>
+                <th scope="col">Coffee Price</th>
+                <th scope="col">Seats</th>
+                <th scope="col">View on Google Maps</th>
+                <th scope="col">Image url</th>
+            </tr>
+            </thead>
+            <tbody class="table-group-divider">
+            {% for cafe in cafes %}
+            <tr>
+                <th scope="row">{{ cafe.id }}</th>
+                <td>{{ cafe.name }}</td>
+                <td>{{ cafe.location }}</td>
+                <td>{{ 'Yes' if cafe.has_toilet else 'No'}}</td>
+                <td>{{ 'Yes' if cafe.has_sockets else 'No' }}</td>
+                <td>{{ 'Yes' if cafe.can_take_calls else 'No' }}</td>
+                <td>{{ cafe.coffee_price }}</td>
+                <td>{{ cafe.seats }}</td>
+                <td><a href="{{ cafe.map_url }}">Open Maps</a></td>
+                <td><a href="{{ cafe.img_url }}"><img src="{{ cafe.img_url }}" width="30" height="30" alt=""></a></td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+</main>
+{% include "footer.html" %}
+</body>
+</html>

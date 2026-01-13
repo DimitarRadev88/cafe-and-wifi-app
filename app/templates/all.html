@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+{% include "head.html" %}
+<body class="d-flex flex-column h-100">
+{% include "header.html" %}
+<main>
+   <div class="container">
+       <h5 class="fw-bold">List of All Cafes</h5>
+        <table class="table table-light table-hover">
+            <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Location</th>
+                <th scope="col">Toilet</th>
+                <th scope="col">Sockets</th>
+                <th scope="col">Can Take Calls</th>
+                <th scope="col">Coffee Price</th>
+                <th scope="col">Seats</th>
+                <th scope="col">View on Google Maps</th>
+                <th scope="col">Image url</th>
+            </tr>
+            </thead>
+            <tbody class="table-group-divider">
+            {% for cafe in cafes %}
+            <tr>
+                <th scope="row">{{ cafe.id }}</th>
+                <td>{{ cafe.name }}</td>
+                <td>{{ cafe.location }}</td>
+                <td>{{ 'Yes' if cafe.has_toilet == 'True' else 'No'}}</td>
+                <td>{{ 'Yes' if cafe.has_sockets == 'True' else 'No' }}</td>
+                <td>{{ 'Yes' if cafe.can_take_calls == 'True' else 'No' }}</td>
+                <td>{{ cafe.coffee_price }}</td>
+                <td>{{ cafe.seats }}</td>
+                <td><a href="{{ cafe.map_url }}">Open Maps</a> </td>
+                <td><a href="{{ cafe.img_url }}"><img src="{{ cafe.img_url }}" width="30" height="30" alt=""></a> </td>
+                <td><a class="btn btn-danger" href="{{ url_for('get_cafe', id=cafe.id) }}">Delete</a></td>
+            </tr>
+            {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</main>
+{% include "footer.html" %}
+</body>
+</html>
