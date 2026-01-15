@@ -8,7 +8,7 @@ class Cafe:
         self.location = location
         self.seats = seats
         self.has_toilet = has_toilet
-        self.has_wife = has_wifi
+        self.has_wifi = has_wifi
         self.has_sockets = has_sockets
         self.can_take_calls = can_take_calls
         self.coffee_price = coffee_price

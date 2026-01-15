@@ -34,7 +34,7 @@
                 <td>{{ cafe.seats }}</td>
                 <td><a href="{{ cafe.map_url }}">Open Maps</a> </td>
                 <td><a href="{{ cafe.img_url }}"><img src="{{ cafe.img_url }}" width="30" height="30" alt=""></a> </td>
-                <td><a class="btn btn-danger" href="{{ url_for('get_cafe', id=cafe.id) }}">Delete</a></td>
+                <td><a class="btn btn-primary" href="{{ url_for('get_cafe', cafe_id=cafe.id) }}">View</a></td>
             </tr>
             {% endfor %}
 

@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+{% from 'bootstrap5/form.html' import render_form %}
+
 <html lang="en">
 {% include "head.html" %}
 <body class="d-flex flex-column h-100">
@@ -10,9 +12,27 @@
                 <h2 class="featurette-heading fw-normal lh-1">
                     {{ cafe.name }} in <a href="{{ cafe.map_url }}"><b>{{ cafe.location }}</b></a>
                 </h2>
-                <p class="lead">
-                    Enjoy quality coffee in priced at <b>{{ cafe.coffee_price }}</b>.
-                </p>
+                <ul>
+                    <li>With <b>{{ cafe.seats }} </b>seats.</li>
+                    {% if cafe.has_toilet %}
+                    <li>With it's own <b>WC</b>.</li>
+                    {% endif %}
+                    {% if cafe.has_wifi %}
+                    <li>Connect via <b>WiFi</b> possible.</li>
+                    {% endif %}
+                    {% if cafe.has_sockets %}
+                    <li>You can <b>charge</b> your devices.</li>
+                    {% endif %}
+                    {% if cafe.can_take_calls %}
+                    <li>You can take your <b>calls</b>.</li>
+                    {% endif %}
+                    <li>
+                        {{ render_form(form, form_type="inline", novalidate=True) }}
+                    </li>
+
+                </ul>
+                {{ render_form(report_closed, method="POST", action=url_for('delete', cafe_id=cafe.id )) }}
+
             </div>
             <div class="col-md-5">
                 <img src="{{ cafe.img_url }}" width="100%" alt="">
